@@ -56,6 +56,8 @@
 
 - Honor cancellation while Go binary and PE resource inspections wait for an earlier file handle to close. The existing cleanup continues.
 
+- Share a single browser WebSocket when a second observation starts as the first connection opens. This avoids an extra connection to the same browser endpoint.
+
 - Report browser target cleanup failures even when the callback rejects without a reason. If the socket also fails to close, retain both failures in order.
 
 - Honor cancellation while a LabVIEW inspection waits for an earlier file handle to close. The existing cleanup continues. [#1065](https://github.com/morluto/rea/issues/1065).
@@ -71,6 +73,8 @@
 - Compare non-interlaced 8-bit grayscale PNGs with RGB screenshots while preserving alpha and grayscale transparency keys. [#25607](https://github.com/morluto/rea/pull/25607). Thanks @ShuaixinHuang.
 
 - Keep a Copilot project server visible beside invalid entries. Update owned registrations in place and remove only REA-owned entries when a file uses both top-level and wrapped servers. [#25635](https://github.com/morluto/rea/pull/25635).
+
+- Wait for newly admitted Node.js Inspector work when closing again as the previous cleanup finishes. The second close now releases its own resources.
 
 - Keep the browser connection open until target cleanup finishes when two callers close the same session. Both callers now receive the same cleanup result.
 
@@ -104,6 +108,8 @@
 - Run hosted Ghidra checks when the Xtensa fixture toolchain or the ARM and Xtensa verifier interruption helper changes. [#740](https://github.com/morluto/rea/issues/740).
 
 - Stop walking Interface Builder hierarchy entries when an MCP request is cancelled. [#1065](https://github.com/morluto/rea/issues/1065).
+
+- Read Debian’s legacy `<` and `>` dependency comparisons as inclusive, and preserve the original spelling. Invalid operators no longer become part of a version. [#26464](https://github.com/morluto/rea/pull/26464). Thanks @tobiager.
 
 - Run the hosted Apple formats checks when their keyed archive, asset catalog, dispatch, or Interface Builder fixtures change. [#740](https://github.com/morluto/rea/issues/740).
 
@@ -186,6 +192,8 @@
 - Report unknown Bink 2 coverage when the largest declared frame exceeds the frame data after the offset table. Trailing bytes do not count toward that space. [#25731](https://github.com/morluto/rea/pull/25731) by [@ShuaixinHuang](https://github.com/ShuaixinHuang).
 
 - Report Anvil sector allocations that extend past the end of the file while retaining intact chunk payloads. [#24667](https://github.com/morluto/rea/pull/24667). Thanks @XiaoBinGan.
+- List JavaScript analysis limitations once in summaries and pages. Unknowns still identify gaps in graph coverage. [#26167](https://github.com/morluto/rea/pull/26167). Thanks @SlappeHaring.
+
 - Report unknown bFLT coverage for unrecognized revisions or flags used by the format. Preserve coverage when a revision 2 loader ignores stored flags.
 
 - Open MIPS32 debug files in `inspect-artifact` when `objcopy --only-keep-debug` removed the bytes of their ABI flags record. The flags stay unknown. [#25284](https://github.com/morluto/rea/pull/25284). Thanks @Plastic-time.
@@ -227,6 +235,8 @@
 
 - Report the file offset and command-local byte counts for incomplete Mach-O segment headers and section tables during Apple metadata selection.
 
+- Explain how to retry a command split across lines in PowerShell or Command Prompt when a trailing backslash arrives as an extra argument. [#26014](https://github.com/morluto/rea/pull/26014). Thanks @qaicore.
+
 - Return an `invalid_request` error with the tool name, validation details and a recovery action when a served environment rejects MCP arguments. Replay answers and errors keep their target-content marker. [#18939](https://github.com/morluto/rea/issues/18939).
 
 - Report missing or invalid MCP tool output as `unreadable_output` with the tool name and a recovery action. [#18939](https://github.com/morluto/rea/issues/18939)
@@ -246,6 +256,8 @@
 - Flag conflicting KTX and KTX2 face declarations while keeping readable mip levels, including the single stored level of a paletted KTX texture. [#25567](https://github.com/morluto/rea/pull/25567). Thanks @2SinceJuly.
 
 - Read a HAR file that Chrome or Edge DevTools saved before a page finished loading. REA refused the whole file because its page load time was `null`. [#25306](https://github.com/morluto/rea/pull/25306). Thanks @Plastic-time.
+- Flag conflicting wheel versions in the filename, distribution directory, and package metadata. Equivalent Python version spellings still agree. [#26197](https://github.com/morluto/rea/pull/26197). Thanks @ShuaixinHuang.
+
 - Report the exact input size when a Rust binary exceeds its inspection limit so CLI and MCP callers can retry at that size.
 
 - Report the available and declared file bytes for truncated ELF export tables when the size can be represented exactly.
@@ -283,6 +295,8 @@
 - Stop sizing errors with partial Evidence when the MCP caller cancels, while keeping the recorded Evidence recoverable. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop sizing resource links when an MCP caller cancels after the error Evidence is recorded. The complete error remains available in the session. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop ranking inline Evidence omissions in oversized MCP error replies when the caller cancels. [#1065](https://github.com/morluto/rea/issues/1065).
+- List choices from every macOS installer outline. Repeated choices appear once in their original order. [#26256](https://github.com/morluto/rea/pull/26256). Thanks @mvanhorn.
+
 - Stop building a binary-layout name index when MCP cancels an exact-name lookup. The retained layout remains available for retry. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop validating retained bundle comparison and file strings pages when the MCP request is cancelled. [#1065](https://github.com/morluto/rea/issues/1065).
 - Stop authenticating embedded Evidence records when opening a snapshot is cancelled. The prior target and investigation stay available. [#1065](https://github.com/morluto/rea/issues/1065).
